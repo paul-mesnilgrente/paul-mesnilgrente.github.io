@@ -1,34 +1,27 @@
 source "https://rubygems.org"
 
-ruby '2.5.3'
-# Hello! This is where you manage which Jekyll version is used to run.
-# When you want to use a different version, change it below, save the
-# file and run `bundle install`. Run Jekyll with `bundle exec`, like so:
+ruby file: ".ruby-version"
+
+# The site is built by GitHub Actions (.github/workflows/pages.yml), not by the
+# legacy github-pages gem, so any Jekyll version and plugin can be used.
+# Run it locally with:
 #
 #     bundle exec jekyll serve
 #
-# This will help ensure the proper Jekyll version is running.
-# Happy Jekylling!
-gem "jekyll", "= 3.8.5"
+gem "jekyll", "~> 4.4"
 
-# This is the default theme for new Jekyll sites. You may change this to anything you like.
-gem "minima", "= 2.5.1"
+# Theme: the site provides its own layouts but uses some of minima's includes
+# (disqus_comments.html, google-analytics.html).
+gem "minima", "~> 2.5"
 
-# If you want to use GitHub Pages, remove the "gem "jekyll"" above and
-# uncomment the line below. To upgrade, run `bundle update github-pages`.
-# gem "github-pages", group: :jekyll_plugins
-
-# If you have any plugins, put them here!
 group :jekyll_plugins do
-  gem "github-pages", "= 203"
-  gem "jekyll-feed", "= 0.13.0"
-  gem "jekyll-seo-tag", "= 2.6.1"
-  gem "jekyll-paginate", "= 1.1.0"
+  gem "jekyll-feed", "~> 0.17"
+  gem "jekyll-seo-tag", "~> 2.8"
+  gem "jekyll-paginate", "~> 1.1"
 end
 
-# Windows does not include zoneinfo files, so bundle the tzinfo-data gem
-gem "tzinfo-data", platforms: [:mingw, :mswin, :x64_mingw, :jruby]
+# Windows and JRuby do not include zoneinfo files, so bundle the tzinfo-data gem
+gem "tzinfo-data", platforms: [:windows, :jruby]
 
 # Performance-booster for watching directories on Windows
-gem "wdm", "~> 0.1.0" if Gem.win_platform?
-
+gem "wdm", "~> 0.2", platforms: [:windows]

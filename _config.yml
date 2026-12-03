@@ -52,3 +52,12 @@ plugins:
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+
+sass:
+  style: compressed
+  # Don't publish .css.map files (Jekyll 3 didn't generate them).
+  sourcemap: never
+  # Silence deprecation warnings coming from the minima theme's stylesheets.
+  quiet_deps: true
+  silence_deprecations:
+    - import

@@ -137,17 +137,6 @@ $(function() {
     itemsMobile : [480,1]
   });
 
-/*----------------------------- Google Map --------------------------*/
-  $('#gmap').gmap3({
-    marker:{address: $('#address').text(), options:{icon: "/assets/cv/images/location1.png"}},
-    map: {
-      options:{
-        zoom: 14,
-        scrollwheel: false
-      }
-    }
-  });
-
 /*----------------------------- Contact Form --------------------------*/
   $('#submit').formValidator({
     scope: '#form'
